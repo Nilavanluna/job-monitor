@@ -25,7 +25,10 @@ def send_email(subject: str, body: str):
             server.sendmail(GMAIL_USER, GMAIL_USER, msg.as_string())
         print(f"[Gmail] Email sent: {subject}")
     except Exception as e:
+        # Re-raise so the run fails loudly and main.py does not mark these
+        # jobs as seen — otherwise they are silently lost.
         print(f"[Gmail] Failed to send email: {e}")
+        raise
 
 
 def notify_new_jobs(new_jobs: list[dict]):
