@@ -5,12 +5,14 @@ from email.mime.text import MIMEText
 
 GMAIL_USER         = os.environ["GMAIL_USER"]
 GMAIL_APP_PASSWORD = os.environ["GMAIL_APP_PASSWORD"]
+# Inbox that receives alerts; defaults to the sending account.
+ALERT_TO           = os.environ.get("ALERT_TO") or GMAIL_USER
 
 def send_email(subject: str, body: str):
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"]    = GMAIL_USER
-    msg["To"]      = GMAIL_USER
+    msg["To"]      = ALERT_TO
 
     text_part = MIMEText(body, "plain")
     html_body = body.replace("\n", "<br>")
@@ -22,7 +24,7 @@ def send_email(subject: str, body: str):
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
             server.login(GMAIL_USER, GMAIL_APP_PASSWORD)
-            server.sendmail(GMAIL_USER, GMAIL_USER, msg.as_string())
+            server.sendmail(GMAIL_USER, ALERT_TO, msg.as_string())
         print(f"[Gmail] Email sent: {subject}")
     except Exception as e:
         # Re-raise so the run fails loudly and main.py does not mark these
