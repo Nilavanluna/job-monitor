@@ -1,9 +1,9 @@
 name: Job Monitor
 
 on:
-  schedule:
-    # Every 2 hours at minute 17 (not :00 — GitHub often delays or drops top-of-hour schedules).
-    - cron: "17 */2 * * *"
+  # Scheduled runs happen on the Oracle Cloud VM (cron, every 2 hours), which is
+  # far more punctual than GitHub's schedule. Running both would send duplicate
+  # alerts, so this workflow is manual-only.
   workflow_dispatch:
 
 permissions:
