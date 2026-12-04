@@ -2,8 +2,8 @@ name: Job Monitor
 
 on:
   schedule:
-    # Minute 17, not :00 — GitHub often delays or drops top-of-hour schedules.
-    - cron: "17 * * * *"
+    # Every 2 hours at minute 17 (not :00 — GitHub often delays or drops top-of-hour schedules).
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
